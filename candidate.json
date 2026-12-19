@@ -1,0 +1,64 @@
+{
+  "problem": "PC-1200",
+  "problem_id": "PC-001200",
+  "title": "Exact Microscopic Symmetry/Plateau Structure and Zero-Gap Heisenberg-Scale Analysis of the Parity-Dependent Symmetric-Space Benchmarks for the Self-Dual Kicked Ising Chain",
+  "claim": "partial result",
+  "resolves_full_problem": false,
+  "prior_issues_checked": [
+    {
+      "issue": 1372,
+      "status": "open (challenge-upheld)",
+      "relation": "Clarifies that the fixed-time benchmark requires Gaussian disorder rather than arbitrary positive-variance laws; our work explicitly assumes Gaussian (or Lebesgue-absolutely-continuous) disorder and does not duplicate #1372."
+    },
+    {
+      "issue": 599,
+      "status": "closed (accepted)",
+      "relation": "Addresses PC-1199 finite-t dual transfer-matrix spectral gaps (L -> inf at fixed t <= 10), distinct from Heisenberg-scale results here."
+    }
+  ],
+  "sources_opened": [
+    "https://arxiv.org/abs/1805.00931",
+    "https://arxiv.org/abs/2009.03199",
+    "https://arxiv.org/abs/2012.12254",
+    "https://arxiv.org/abs/2506.15816"
+  ],
+  "theorems_proved": [
+    "Theorem 1: Exact phase-normalized parity-dependent embedding of exp(i pi L/4) U_KI[h] into S_-(2^{L-1}) (odd L) and identity component S_+(2^{L-1}) = {g J g^T J : g in O(2^L)} (even L) with det=1, real traces, and Tr(J U_hat)=0 for all L>=1.",
+    "Theorem 2: All-L generic spectral simplicity and avoidance of +/-1 for every Lebesgue-absolutely-continuous disorder law on R^L (including i.i.d. Gaussian with sigma>0), implying fixed-L Cesaro plateau lim_{T->inf} (1/T) sum_{t=1}^T 2^{-L} K_bar(t,L) = 1 (and a.s. = 1).",
+    "Theorem 3: Exact inversion-free closed-form Legendre rank-1 skew-orthogonal kernels (S_pm, D_pm, I_pm) for S_+(n) and S_-(n) for all even n>=2, and exact rationality E^pm[T_{t,L}], K_pm(t,n) in Q for all even n>=2 and t>=1.",
+    "Theorem 4: Zero-black-box proof of exact Heisenberg-scale 1-point trace laws g_-(tau) = -1 + (2/pi) E(tau^{-2}) and g_+(tau) = -(2/pi)(K(tau^{-2})-E(tau^{-2})) + (2/pi) int_{-1}^1 dx/((2tau+x) sqrt((2tau+x)^2-1) sqrt(1-x^2)) for all tau > 1 (even t_n = 2k_n, k_n/n -> tau; 0 for odd t).",
+    "Theorem 5: Zero-black-box proof of lim_{n->inf} K_+(t_n, n) = 2 - tau log((2tau+1)/(2tau-1)) = K_GOE(tau) for all fixed tau > 1 (even or odd t_n), with explicit bound |E_+(t_n,n)| <= 9 / (4 delta^4 sqrt(n)) for t_n >= 2n(1+delta), n >= max(4, 1/delta)."
+  ],
+  "certified_values": {
+    "K_plus_n2_exact": {
+      "1": "4/9",
+      "2": "196/225",
+      "3": "1156/1225",
+      "4": "3844/3969",
+      "5": "9604/9801",
+      "6": "20164/20449"
+    },
+    "K_plus_n4_exact": {
+      "1": "8/35",
+      "2": "584/1225",
+      "4": "6169832/8093085",
+      "8": "15336481097566312/16300050591149325",
+      "12": "35040267353300949448/35943918504474605625"
+    },
+    "g_minus_tau_3_2_interval": ["-0.12267178475525", "-0.12267178475524"],
+    "g_plus_tau_3_2_interval": ["0.01594563007634", "0.01594563007635"],
+    "K_GOE_tau_3_2_interval": ["0.96027922916008", "0.96027922916009"],
+    "g_minus_tau_2_interval": ["-0.06578454233231", "-0.06578454233230"],
+    "g_plus_tau_2_interval": ["0.00446829025096", "0.00446829025097"],
+    "K_GOE_tau_2_interval": ["0.97834875246801", "0.97834875246802"]
+  },
+  "still_open": [
+    "Microscopic Heisenberg-scale limit K(tau) = lim_{L->inf} 2^{-L} K_bar(floor(2^L tau), L) for the self-dual kicked Ising chain with i.i.d. Gaussian disorder.",
+    "Rigorous proofs of g_pm(tau) on 0 < tau <= 1 and K_pm(tau) = K_GOE(tau) on 0 < tau <= 1 (and K_-(tau) for tau > 1)."
+  ],
+  "verification": {
+    "command": "python3 -B verify.py",
+    "exit_code": 0,
+    "output_file": "check_output.txt"
+  }
+}
